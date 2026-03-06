@@ -1,0 +1,60 @@
+Create a complete, single-file (HTML + CSS + JavaScript) admin dashboard called CodeCraftHub for managing course listings. The dashboard connects to a locally running REST API at http://localhost:5000.
+
+## Functional Requirements
+
+The dashboard must support full CRUD operations via these API endpoints:
+
+- GET    /api/courses              — list all courses
+- GET    /api/courses?search=query — search courses
+- GET    /api/courses/:id          — get one course
+- POST   /api/courses              — create a course
+- PUT    /api/courses/:id          — update a course
+- DELETE /api/courses/:id          — delete a course
+- GET    /api/stats                — returns { total, by_status: { published, draft, archived } }
+
+Each course object has: id, title, description, instructor, status (draft | published | archived), createdAt, updatedAt.
+
+## UI Requirements
+
+1. **Header** — Show the app name "CodeCraftHub" and an API connection status indicator (online/offline dot).
+
+2. **Stats bar** — Four cards showing: Total Courses, Published, Draft, Archived. Populated from GET /api/stats.
+
+3. **Toolbar** — A live search input (debounced, calls GET /api/courses?search=) and a status filter dropdown (All / Published / Draft / Archived). A "+ New Course" button opens the create modal.
+
+4. **Course table** with columns: Course (title + description), Instructor, Status badge, Updated date, Actions (Edit / Delete buttons per row).
+
+5. **Create/Edit modal** — A form with fields: Title (required, max 200 chars), Description (required, textarea), Instructor (required), Status (select: draft/published/archived). Validates required fields client-side before submitting. Submit button says "Create Course" or "Save Changes" depending on mode.
+
+6. **Delete confirmation modal** — Shows the course name and asks for confirmation before calling DELETE /api/courses/:id.
+
+7. **Toast notifications** — Non-blocking success/error/info messages that auto-dismiss after 3.5 seconds, shown in the bottom-right corner.
+
+8. **Loading state** — Show a spinner while courses are being fetched.
+
+9. **Empty state** — Show a friendly message when no courses match the search/filter.
+
+## Technical Requirements
+
+- Single HTML file — all CSS and JavaScript inline, no external build tools.
+- Use fetch() with async/await for all API calls.
+- Set Content-Type: application/json on POST and PUT requests.
+- All API errors (non-2xx) must display a toast notification with the error message.
+- Status badges must be color-coded: published = green, draft = yellow, archived = gray.
+- Closing a modal on overlay click (outside the modal box) is required.
+- After any create, update, or delete action, refresh both the course table and the stats bar.
+- Do not use any JavaScript frameworks (no React, Vue, etc.) — plain HTML/CSS/JS only.
+
+## Design Requirements
+
+- Dark theme with a dark navy/charcoal background.
+- Monospace font for labels, IDs, and badges; clean sans-serif for body text.
+- Subtle grid or texture background.
+- Green accent color (#00e5a0 or similar) for primary actions and published status.
+- Blue accent for instructor names and edit buttons.
+- Red accent for delete/danger actions.
+- Smooth modal entrance animation (slide up + fade in).
+- Hover effects on table rows and action buttons.
+- Responsive layout that stacks gracefully on smaller screens.
+
+Output only the complete HTML file with no explanation.

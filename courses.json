@@ -1,0 +1,20 @@
+[
+  {
+    "id": "1a2b3c4d-0001-0001-0001-000000000001",
+    "title": "Python for Beginners",
+    "description": "A beginner-friendly introduction to Python programming.",
+    "instructor": "Alice Johnson",
+    "status": "published",
+    "createdAt": "2025-01-01T00:00:00Z",
+    "updatedAt": "2025-01-01T00:00:00Z"
+  },
+  {
+    "id": "1a2b3c4d-0002-0002-0002-000000000002",
+    "title": "Advanced Flask Development",
+    "description": "Deep dive into building production-ready Flask applications.",
+    "instructor": "Bob Smith",
+    "status": "draft",
+    "createdAt": "2025-02-01T00:00:00Z",
+    "updatedAt": "2025-02-01T00:00:00Z"
+  }
+]
